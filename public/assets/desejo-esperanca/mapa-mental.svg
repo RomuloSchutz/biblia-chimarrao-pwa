@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1150" role="img" aria-labelledby="t d">
+<title id="t">Mapa mental de Entre o Desejo e a Esperança</title><desc id="d">Seis núcleos temáticos organizam o percurso da obra em dezoito capítulos.</desc>
+<defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f5ecd9"/><stop offset="1" stop-color="#e6d7b9"/></linearGradient><linearGradient id="hub" x2="1" y2="1"><stop stop-color="#1b3528"/><stop offset="1" stop-color="#39523b"/></linearGradient></defs>
+<rect width="1500" height="1150" rx="28" fill="url(#paper)"/>
+<text x="750" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="43" fill="#203b2c">MAPA MENTAL DA OBRA</text>
+<text x="750" y="119" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-style="italic" fill="#8b6638">Entre o Desejo e a Esperança · 18 capítulos</text>
+<g stroke="#9a7848" stroke-width="7" fill="none" stroke-linecap="round">
+ <path d="M750 555 Q530 410 350 290"/><path d="M750 555 Q530 555 350 555"/><path d="M750 555 Q530 710 350 835"/>
+ <path d="M750 555 Q970 410 1150 290"/><path d="M750 555 Q970 555 1150 555"/><path d="M750 555 Q970 710 1150 835"/>
+</g>
+<g font-family="Arial,sans-serif">
+ <rect x="525" y="420" width="450" height="270" rx="34" fill="url(#hub)" stroke="#b58a4e" stroke-width="8"/>
+ <text x="750" y="492" text-anchor="middle" fill="#f4d99f" font-size="25" letter-spacing="3">O FIO CONDUTOR</text>
+ <text x="750" y="548" text-anchor="middle" fill="#fff5e2" font-family="Georgia,serif" font-size="38">O que confiamos</text>
+ <text x="750" y="594" text-anchor="middle" fill="#fff5e2" font-family="Georgia,serif" font-size="38">transforma o que fazemos</text>
+ <text x="750" y="642" text-anchor="middle" fill="#e5c68d" font-size="20">Ação · Reação · Transformação</text>
+</g>
+<g font-family="Arial,sans-serif">
+ <g><rect x="55" y="185" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="55" y="185" width="530" height="58" rx="22" fill="#40563c"/><text x="85" y="224" fill="#fff3d9" font-size="26" font-weight="bold">1 · A ESPERA REVELA O CORAÇÃO</text><text x="88" y="285" fill="#29382c" font-size="22"><tspan x="88">• A espera e a esperança cristã</tspan><tspan x="88" dy="34">• A pressa e a ansiedade pelo amanhã</tspan><tspan x="88" dy="34">• O que a espera revela em nós</tspan></text></g>
+ <g><rect x="55" y="450" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="55" y="450" width="530" height="58" rx="22" fill="#87683d"/><text x="85" y="489" fill="#fff3d9" font-size="26" font-weight="bold">2 · DESEJOS, BENS E EXPECTATIVAS</text><text x="88" y="550" fill="#29382c" font-size="22"><tspan x="88">• A relação do coração com os bens</tspan><tspan x="88" dy="34">• Expectativas e frustrações</tspan><tspan x="88" dy="34">• Quando o alívio passa a nos governar</tspan></text></g>
+ <g><rect x="55" y="715" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="55" y="715" width="530" height="58" rx="22" fill="#526b56"/><text x="85" y="754" fill="#fff3d9" font-size="26" font-weight="bold">3 · DOR, CUIDADO E TRANSFORMAÇÃO</text><text x="88" y="815" fill="#29382c" font-size="22"><tspan x="88">• A dor que contraria nossos planos</tspan><tspan x="88" dy="34">• O cuidado de Deus em meio à dor</tspan><tspan x="88" dy="34">• Reaprender a caminhar com Cristo</tspan></text></g>
+ <g><rect x="915" y="185" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="915" y="185" width="530" height="58" rx="22" fill="#40563c"/><text x="945" y="224" fill="#fff3d9" font-size="26" font-weight="bold">4 · CRISTO NO CAMINHO E NO SERVIÇO</text><text x="948" y="285" fill="#29382c" font-size="22"><tspan x="948">• Amar com a vida inteira</tspan><tspan x="948" dy="34">• Perseverar na noite</tspan><tspan x="948" dy="34">• Servir sem apropriar-se da glória</tspan></text></g>
+ <g><rect x="915" y="450" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="915" y="450" width="530" height="58" rx="22" fill="#87683d"/><text x="945" y="489" fill="#fff3d9" font-size="25" font-weight="bold">5 · VERDADE, CONSCIÊNCIA E RESPONSABILIDADE</text><text x="948" y="550" fill="#29382c" font-size="22"><tspan x="948">• Força aperfeiçoada na fraqueza</tspan><tspan x="948" dy="34">• Oração que entrega o futuro</tspan><tspan x="948" dy="34">• Verdade, arrependimento e reparação</tspan></text></g>
+ <g><rect x="915" y="715" width="530" height="210" rx="25" fill="#fffaf0" stroke="#a9854e" stroke-width="4"/><rect x="915" y="715" width="530" height="58" rx="22" fill="#526b56"/><text x="945" y="754" fill="#fff3d9" font-size="26" font-weight="bold">6 · ESPERANÇA QUE RENOVA A VIDA</text><text x="948" y="815" fill="#29382c" font-size="22"><tspan x="948">• A esperança que nos põe de pé</tspan><tspan x="948" dy="34">• Transformação da mente</tspan><tspan x="948" dy="34">• Renovação da vida no presente</tspan></text></g>
+</g>
+<text x="750" y="1040" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#40563c">Desejar com consciência · Esperar com confiança · Viver em transformação</text>
+<text x="750" y="1082" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#87683d">Romulo Schutz · Bíblia + Chimarrão</text>
+</svg>
