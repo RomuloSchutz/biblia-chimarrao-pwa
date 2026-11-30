@@ -5,9 +5,8 @@ import { formatCommercialPrice } from './lib/commercial-catalog-api.js'
 const cover = 'https://srabzgokulsiujusbqxl.supabase.co/storage/v1/object/public/covers/entre-o-desejo-e-a-esperanca-capa-frontal.png'
 
 export default function DesejoEsperancaIlustrada({ onBack, onHome, product, onBuy }) {
-  const ready = Boolean(product)
   const active = Boolean(product?.isActive)
-  const price = ready ? formatCommercialPrice(product.amountCents, product.currency) : ''
+  const price = active ? formatCommercialPrice(product.amountCents, product.currency) : ''
 
   return <main className="dashboard">
     <header className="dash-header">
@@ -28,7 +27,7 @@ export default function DesejoEsperancaIlustrada({ onBack, onHome, product, onBu
         <div className="book-actions">
           {active
             ? <button onClick={onBuy}>Comprar edição ilustrada{price ? ' · '+price : ''} →</button>
-            : <p className="book-license-note">{ready ? 'Esta edição está em preparação e ainda não está disponível para compra.' : 'Consultando as informações comerciais da edição…'}</p>}
+            : <p className="book-license-note">Esta edição está em preparação e ainda não está disponível para compra.</p>}
           {price && <small className="book-license-note">Preço informado pelo catálogo comercial do aplicativo.</small>}
         </div>
       </div>
