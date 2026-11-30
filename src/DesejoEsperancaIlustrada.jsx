@@ -2,7 +2,7 @@ import React from 'react'
 import book from './desejo-esperanca.json'
 import { formatCommercialPrice } from './lib/commercial-catalog-api.js'
 
-const cover = 'https://srabzgokulsiujusbqxl.supabase.co/storage/v1/object/public/covers/entre-o-desejo-e-a-esperanca-capa-frontal.png'
+const cover = '/desejo-esperanca/capa.webp'
 
 export default function DesejoEsperancaIlustrada({ onBack, onHome, product, onBuy }) {
   const active = Boolean(product?.isActive)
