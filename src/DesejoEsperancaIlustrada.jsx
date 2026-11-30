@@ -36,11 +36,11 @@ export default function DesejoEsperancaIlustrada({ onBack, onHome, product, onBu
     <section className="author-work-editorial">
       <p className="eyebrow" style={{color:'#dab77a'}}>APRESENTAÇÃO DA OBRA</p>
       <article><h2 style={{color:'#f9ebcf'}}>Síntese da obra</h2><h3 style={{color:'#dab77a'}}>Onde repousa a nossa esperança?</h3><p>{book.synopsis}</p><p>Em dezoito capítulos, a leitura percorre a espera de Israel no deserto e os encontros de Jesus com quem precisava de cuidado. A pergunta que acompanha o leitor é prática: o que podemos fazer hoje, enquanto ainda esperamos?</p></article>
-      <article><h2 style={{color:'#f9ebcf'}}>O sentido da capa oficial</h2><p>{book.meaning}</p><figure className="edition-infographic"><img src="/assets/desejo-esperanca/sentido-da-capa.svg" alt="Infográfico independente que explica a estrada, o amanhecer e o horizonte representados na capa oficial" loading="lazy" /><figcaption>Uma leitura visual dos elementos simbólicos da capa original, que permanece preservada.</figcaption></figure></article>
+      <article><h2 style={{color:'#f9ebcf'}}>O sentido da capa oficial</h2><p>{book.meaning}</p><figure className="edition-infographic" style={{margin:"22px 0",padding:0}}><img style={{display:"block",width:"100%",height:"auto",borderRadius:16}} src="/assets/desejo-esperanca/sentido-da-capa.svg" alt="Infográfico independente que explica a estrada, o amanhecer e o horizonte representados na capa oficial" loading="lazy" /><figcaption style={{marginTop:8,color:"#d9c7a5"}}>Uma leitura visual dos elementos simbólicos da capa original, que permanece preservada.</figcaption></figure></article>
       <article className="author-work-special">
         <h2 style={{color:'#f9ebcf'}}>Mapa mental da obra</h2>
         <p>Os seis núcleos abaixo organizam o percurso reflexivo apresentado para os dezoito capítulos.</p>
-        <figure className="edition-infographic"><img src="/assets/desejo-esperanca/mapa-mental.svg" alt="Mapa mental de Entre o Desejo e a Esperança com seis núcleos temáticos" loading="lazy" /><figcaption>Do que a espera revela no coração à esperança que renova a vida.</figcaption></figure>
+        <figure className="edition-infographic" style={{margin:"22px 0",padding:0}}><img style={{display:"block",width:"100%",height:"auto",borderRadius:16}} src="/assets/desejo-esperanca/mapa-mental.svg" alt="Mapa mental de Entre o Desejo e a Esperança com seis núcleos temáticos" loading="lazy" /><figcaption style={{marginTop:8,color:"#d9c7a5"}}>Do que a espera revela no coração à esperança que renova a vida.</figcaption></figure>
       </article>
     </section>
 
