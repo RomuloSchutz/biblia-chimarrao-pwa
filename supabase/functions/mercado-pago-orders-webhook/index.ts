@@ -17,7 +17,7 @@ Deno.serve(async(req:Request)=>{
  if(cents(mp.total_amount)!==o.amount_cents||String(mp.currency||o.currency).toUpperCase()!==o.currency)return json({error:"commercial_validation_failed"},409);
  const ps=String(mp.status||"").toLowerCase(),sd=String(mp.status_detail||"").toLowerCase(),pid=mp?.transactions?.payments?.[0]?.id?String(mp.transactions.payments[0].id):null,now=new Date().toISOString();
  if(ps==="processed"&&sd==="accredited"){
-  if(cents(mp.total_paid_amount)!==o.amount_cents)return json({error:"paid_amount_mismatch"},409);const paidAt=o.paid_at||now,downloadAt=p.product_type==="ebook"?new Date(new Date(paidAt).getTime()+604800000).toISOString():null;
+  if(cents(mp.total_paid_amount)!==o.amount_cents)return json({error:"paid_amount_mismatch"},409);const paidAt=o.paid_at||now,downloadAt=p.product_type==="ebook"?paidAt:null;
   const {error:ue}=await db.from("orders").update({status:"paid",provider_order_id:dataId,provider_payment_id:pid,paid_at:paidAt,download_available_at:downloadAt,updated_at:now}).eq("id",o.id);if(ue)return json({error:"local_order_update_failed",db_code:ue.code||null},500);
   if(o.coupon_id){const {error:ce}=await db.from("commercial_coupon_redemptions").update({status:"redeemed",redeemed_at:paidAt}).eq("order_id",o.id).eq("coupon_id",o.coupon_id);if(ce)return json({error:"coupon_redemption_finalize_failed",db_code:ce.code||null},500)}
   if((p.product_type==="ebook"||p.product_type==="devotional")&&o.edition_id){const {error:e}=await db.from("user_editions").upsert({user_id:o.user_id,edition_id:o.edition_id,source:"purchase",order_reference:o.id,granted_at:paidAt},{onConflict:"user_id,edition_id",ignoreDuplicates:true});if(e)return json({error:"entitlement_grant_failed",db_code:e.code||null},500)}
