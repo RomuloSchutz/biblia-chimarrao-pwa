@@ -143,7 +143,9 @@ Deno.serve(async (req) => {
         for (const row of viewRows || []) { sessions.add(row.session_id); const day = String(row.viewed_at).slice(0, 10); viewDays[day] = (viewDays[day] || 0) + 1; pagePaths[row.page_path] = (pagePaths[row.page_path] || 0) + 1; }
         if (!viewRows || viewRows.length < 1000) break;
       }
-      return json({ total: total || 0, unique: new Set((uniqueRows || []).map((row: { user_id: string }) => row.user_id)).size, days, siteViews30d: viewTotal || 0, siteSessions30d: sessions.size, viewDays, pagePaths, comments: comments || [] }, 200, origin);
+      const { count: registrations, error: registrationsError } = await adminClient.from("profiles").select("id", { count: "exact", head: true });
+      if (registrationsError) return json({ error: "Não foi possível contar os cadastros." }, 500, origin);
+      return json({ registrations: registrations || 0, total: total || 0, unique: new Set((uniqueRows || []).map((row: { user_id: string }) => row.user_id)).size, days, siteViews30d: viewTotal || 0, siteSessions30d: sessions.size, viewDays, pagePaths, comments: comments || [] }, 200, origin);
     }
     if (action === "moderate") {
       const id = String(body.id || "");
