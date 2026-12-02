@@ -9,11 +9,11 @@ export const desejoBook = {
   status: 'E-book gratuito', group: 'disponivel',
 }
 
-export default function DesejoEsperanca({ onBack, onHome, onRead }) {
+export default function DesejoEsperanca({ onBack, onHome, onRead, onDownload }) {
   return <main className="dashboard">
     <header className="dash-header"><div><strong>BÍBLIA + CHIMARRÃO</strong><small>Obra de Romulo Schutz</small></div><div className="header-actions"><button className="logout" onClick={onBack}>← Livros</button><button className="logout" onClick={onHome}>⌂ Início</button></div></header>
     <section className="author-work-detail"><div className="author-work-detail-cover"><img src={desejoBook.image} alt={'Capa de ' + book.title}/></div><div className="author-work-detail-copy"><span className="author-work-status">E-book gratuito</span><h1 style={{color:'#f9ebcf'}}>{book.title}</h1><h2>{book.subtitle}</h2><p>Romulo Schutz · 18 capítulos</p>
-      <div className="book-actions"><button onClick={onRead}>Ler EPUB gratuito</button><a href={desejoEpub} download>Baixar EPUB ↓</a></div>
+      <div className="book-actions"><button onClick={onRead}>Ler EPUB gratuito</button><button type="button" onClick={onDownload}>Baixar EPUB ↓</button></div>
     </div></section>
     <section className="author-work-editorial">
       <p className="eyebrow" style={{color:'#dab77a'}}>APRESENTAÇÃO DA OBRA</p>

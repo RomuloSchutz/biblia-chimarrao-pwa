@@ -60,25 +60,6 @@ Deno.serve(async (req) => {
 
     if (!bucketId || !objectPath) return out({ error: isAdmin ? "EPUB ainda não configurado para esta obra" : "Livro não liberado" }, 403);
 
-    if (download && !isAdmin) {
-      const { data: orders, error: oe } = await sc.from("orders")
-        .select("id,status,paid_at,download_available_at,product_code")
-        .eq("user_id", u.data.user.id).eq("edition_id", id).eq("status", "paid")
-        .order("paid_at", { ascending: false }).limit(1);
-      if (oe) return out({ error: "Não foi possível validar a compra" }, 500);
-      const order = orders?.[0];
-      if (order) {
-        if (!order.paid_at) return out({ error: "Pagamento ainda não confirmado" }, 403);
-        const availableAt = order.download_available_at ? new Date(order.download_available_at) : new Date(new Date(order.paid_at).getTime() + 7 * 24 * 60 * 60 * 1000);
-        if (Date.now() < availableAt.getTime()) return out({ error: "Download ainda no prazo de liberação", download_available_at: availableAt.toISOString() }, 403);
-      } else {
-        const { data: ue, error: uee } = await sc.from("user_editions").select("source")
-          .eq("user_id", u.data.user.id).eq("edition_id", id).maybeSingle();
-        if (uee) return out({ error: "Não foi possível validar a origem do acesso" }, 500);
-        if (ue?.source === "purchase") return out({ error: "Compra paga não localizada para liberar o download" }, 403);
-      }
-    }
-
     const s = await sc.storage.from(bucketId).createSignedUrl(objectPath, 300);
     if (s.error || !s.data?.signedUrl) return out({ error: s.error?.message || "Falha ao gerar acesso ao livro" }, 500);
     return out({ signed_url: s.data.signedUrl });
