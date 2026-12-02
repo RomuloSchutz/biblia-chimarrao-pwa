@@ -94,6 +94,16 @@ Deno.serve(async (req) => {
       return json({ ok: true, message: "EPUB gratuito preparado em armazenamento privado." }, 200, origin);
     }
 
+    if (action === "read") {
+      const { data: asset, error: assetError } = await adminClient.from("edition_epub_assets").select("bucket_id,object_path,is_ready").eq("edition_id", editionId).eq("is_ready", true).maybeSingle();
+      if (assetError || !asset) return json({ error: "O arquivo ainda está sendo preparado. Tente novamente mais tarde." }, 503, origin);
+      const { error: grantError } = await adminClient.from("user_editions").upsert({ user_id: user.id, edition_id: editionId, source: "promotion" }, { onConflict: "user_id,edition_id", ignoreDuplicates: true });
+      if (grantError) return json({ error: "Não foi possível registrar seu acesso." }, 500, origin);
+      const { data: signed, error: signedError } = await adminClient.storage.from(asset.bucket_id).createSignedUrl(asset.object_path, 900);
+      if (signedError || !signed?.signedUrl) return json({ error: "Não foi possível preparar a leitura." }, 503, origin);
+      return json({ signed_url: signed.signedUrl }, 200, origin);
+    }
+
     if (action === "download") {
       const { count, error: countError } = await adminClient.from("free_book_downloads").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("edition_id", editionId).gte("downloaded_at", new Date(Date.now() - 15 * 60 * 1000).toISOString());
       if (countError) return json({ error: "Não foi possível validar o limite de downloads." }, 500, origin);
