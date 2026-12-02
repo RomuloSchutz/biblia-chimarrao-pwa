@@ -336,6 +336,27 @@ export default function App() {
     if(!response.ok||!data?.signed_url){if(download&&response.status===403&&data?.download_available_at){const when=new Date(data.download_available_at);setBookAccessMessage('Download protegido: disponível a partir de '+when.toLocaleDateString('pt-BR')+' às '+when.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. A leitura no aplicativo continua liberada.');return null}setBookAccessMessage('Não foi possível abrir o arquivo protegido: '+(data?.error||('erro '+response.status+' ao gerar acesso temporário.')));return null}
     return data.signed_url
   }
+  async function openFreeBookEpub(){
+    const {data:sessionData}=await supabase.auth.getSession()
+    const session=sessionData?.session
+    if(!session){setMessage('Entre na sua conta para continuar.');setScreen('login');return}
+    const response=await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/free-book-portal`,{method:'POST',headers:{'Content-Type':'application/json','apikey':import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,'Authorization':`Bearer ${session.access_token}`,'x-action':'read'},body:'{}'})
+    const data=await response.json().catch(()=>({}))
+    if(!response.ok||!data?.signed_url){setBookAccessMessage(data?.error||'Não foi possível abrir o EPUB.');return}
+    setReaderTitle(desejoBook.title);setReaderUrl(data.signed_url);setScreen('epub-reader');window.scrollTo(0,0)
+  }
+  async function downloadFreeBookEpub(){
+    const {data:sessionData}=await supabase.auth.getSession()
+    const session=sessionData?.session
+    if(!session){setMessage('Entre na sua conta para continuar.');setScreen('login');return}
+    setBookAccessMessage('Preparando seu EPUB...')
+    const response=await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/free-book-portal`,{method:'POST',headers:{'Content-Type':'application/json','apikey':import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,'Authorization':`Bearer ${session.access_token}`,'x-action':'download'},body:'{}'})
+    if(!response.ok){const data=await response.json().catch(()=>({}));setBookAccessMessage(data?.error||'Não foi possível baixar o EPUB.');return}
+    const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a')
+    link.href=url;link.download='entre-o-desejo-e-a-esperanca.epub';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url)
+    setBookAccessMessage('✓ Download iniciado.')
+  }
+
   async function openSecureBook(title){
     const url=await secureBookUrl(title)
     if(!url)return
@@ -1017,12 +1038,7 @@ export default function App() {
   }
 
   if(screen==='authorBookContent'&&user&&selectedAuthorBook===desejoBook.title){
-    return <DesejoEsperanca onBack={()=>setScreen('authorBooks')} onHome={()=>setScreen('dashboard')} onRead={()=>{
-      setReaderTitle(desejoBook.title)
-      setReaderUrl(desejoEpub)
-      setScreen('epub-reader')
-      window.scrollTo(0,0)
-    }}/>
+    return <DesejoEsperanca onBack={()=>setScreen('authorBooks')} onHome={()=>setScreen('dashboard')} onRead={openFreeBookEpub} onDownload={downloadFreeBookEpub}/>
   }
 
   if(screen==='authorBookContent'&&user&&selectedAuthorBook===promessaBook.title){
