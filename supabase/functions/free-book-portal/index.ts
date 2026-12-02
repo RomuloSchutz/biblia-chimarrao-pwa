@@ -154,8 +154,11 @@ Deno.serve(async (req) => {
         if (!viewRows || viewRows.length < 1000) break;
       }
       const { count: registrations, error: registrationsError } = await adminClient.from("profiles").select("id", { count: "exact", head: true });
-      if (registrationsError) return json({ error: "Não foi possível contar os cadastros." }, 500, origin);
-      return json({ registrations: registrations || 0, total: total || 0, unique: new Set((uniqueRows || []).map((row: { user_id: string }) => row.user_id)).size, days, siteViews30d: viewTotal || 0, siteSessions30d: sessions.size, viewDays, pagePaths, comments: comments || [] }, 200, origin);
+      const { count: welcomeSent, error: welcomeError } = await adminClient.from("welcome_email_deliveries").select("user_id", { count: "exact", head: true }).eq("status", "sent");
+      const { count: followupPending, error: followupPendingError } = await adminClient.from("reader_followup_emails").select("id", { count: "exact", head: true }).in("status", ["pending", "sending"]);
+      const { count: followupSent, error: followupSentError } = await adminClient.from("reader_followup_emails").select("id", { count: "exact", head: true }).eq("status", "sent");
+      if (registrationsError || welcomeError || followupPendingError || followupSentError) return json({ error: "Não foi possível consultar os indicadores de leitores." }, 500, origin);
+      return json({ registrations: registrations || 0, welcomeSent: welcomeSent || 0, followupPending: followupPending || 0, followupSent: followupSent || 0, total: total || 0, unique: new Set((uniqueRows || []).map((row: { user_id: string }) => row.user_id)).size, days, siteViews30d: viewTotal || 0, siteSessions30d: sessions.size, viewDays, pagePaths, comments: comments || [] }, 200, origin);
     }
     if (action === "moderate") {
       const id = String(body.id || "");
