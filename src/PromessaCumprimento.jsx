@@ -15,17 +15,17 @@ export default function PromessaCumprimento({ onBack, onHome, onRead, isAdmin, h
     <section className="author-work-editorial"><p className="eyebrow" style={{color:'#dab77a'}}>APRESENTAÇÃO DA OBRA</p><article><h2 style={{color:'#f9ebcf'}}>Sobre a obra</h2><h3 style={{color:'#dab77a'}}>Sinopse</h3><p>{book.synopsis}</p></article></section>
     <section className="author-work-editorial promise-mental-map">
       <p className="eyebrow" style={{color:'#dab77a'}}>MAPA MENTAL DA OBRA</p>
-      <article><h2 style={{color:'#f9ebcf'}}>Entre a promessa e o cumprimento</h2><p>A fidelidade de Deus à sua própria Palavra.</p>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,15rem),1fr))',gap:14,marginTop:18}}>
-          {[
-            ['01','ORIGEM','Deus fala e estabelece sua Palavra'],
-            ['02','ALIANÇA','Noé, Abraão e a promessa que atravessa gerações'],
-            ['03','ESPERA DE ISRAEL','Egito, libertação, deserto e terra prometida'],
-            ['04','CRISE E RESTAURAÇÃO','Reinos, exílio, Daniel e retorno'],
-            ['05','CUMPRIMENTO EM CRISTO','O Messias, o Reino e a promessa do Pai'],
-            ['06','ESPERANÇA QUE PERMANECE','A volta de Cristo e a nova criação']
-          ].map(([number,title,text])=><div key={number} style={{padding:18,border:'1px solid rgba(218,183,122,.55)',borderRadius:14,background:'rgba(218,183,122,.08)'}}><small style={{color:'#dab77a',letterSpacing:2}}>{number}</small><h3 style={{color:'#f9ebcf',margin:'8px 0'}}>{title}</h3><p style={{margin:0}}>{text}</p></div>)}
-        </div>
+      <article>
+        <h2 style={{color:'#f9ebcf'}}>Entre a promessa e o cumprimento</h2>
+        <p>A fidelidade de Deus à sua própria Palavra.</p>
+        <figure style={{margin:'1.5rem 0'}}>
+          <img
+            src={assets + '/mapa-mental.webp'}
+            alt="Mapa mental original da obra Entre a Promessa e o Cumprimento"
+            style={{display:'block',width:'100%',height:'auto',borderRadius:12}}
+            loading="lazy"
+          />
+        </figure>
       </article>
     </section>
     <section className="author-work-editorial"><p className="eyebrow" style={{color:'#dab77a'}}>POR TRÁS DA OBRA</p><article><h2 style={{color:'#f9ebcf'}}>O significado da capa</h2><p>{book.meaning}</p></article><article><h2 style={{color:'#f9ebcf'}}>Uma conversa entre livros</h2><p>Esta obra se aproxima de temas presentes em outros livros de Romulo Schutz e aponta para eles quando uma explicação mais ampla pode ajudar. Seu foco próprio é a fidelidade de Deus às promessas, o modo como elas se cumprem em Cristo e a esperança fundada na palavra de sua volta.</p></article></section>
