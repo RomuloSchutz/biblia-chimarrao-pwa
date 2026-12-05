@@ -590,7 +590,7 @@ export default function App() {
     setLoading(true)
     try {
       if (screen === 'login') {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+        const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password })
         if (error) throw error
         setUser(data.user)
         setScreen('dashboard')
