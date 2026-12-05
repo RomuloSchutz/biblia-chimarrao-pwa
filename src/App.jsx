@@ -1113,6 +1113,7 @@ export default function App() {
 
   if (screen === 'authorBooks' && user) {
     const works = [
+      {...promessaBook, kind:promessaBook.meta, cover:'promessa-cumprimento', action:'Conhecer a obra', image:'/promessa-cumprimento/capa.webp', status:'PRÉVIA · LANÇAMENTO 2027', text:promessaBook.synopsis},
       {title:'Chimarrão com Deus',sub:'365 Encontros com Deus',meta:'Devocional diário 2027',image:'/chimarrao-capa-frontal-revisada-2026-11-02.png',status:'DEVOCIONAL 2027',text:'Uma pausa diária para abrir a Palavra, refletir, conversar com Deus e transformar o encontro em um passo concreto para o dia.'},
       {title:'Entre os Tempos',sub:'A Urgência de Compreender o Calendário de Deus',meta:'História · Filosofia · Teologia',image:'/1000769251.jpg',status:'LIVRO PUBLICADO',text:'Uma obra sobre tempo, calendário, história e fé, percorrendo a construção humana do tempo e sua relação com a compreensão cristã.'},
       {title:'Entre o Já e o Ainda Não',sub:'A Esperança Inabalável em um Mundo Acelerado',meta:'Tempo · Corpo · Alma · Espírito',image:'/1000670931(1).jpg',status:'LIVRO PUBLICADO',text:'Uma reflexão sobre a vida no mundo acelerado e a esperança cristã, olhando para o ser humano em suas dimensões de tempo, corpo, alma e espírito.'},
