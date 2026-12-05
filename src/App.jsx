@@ -595,8 +595,9 @@ export default function App() {
         setUser(data.user)
         setScreen('dashboard')
       } else {
+        const normalizedEmail = email.trim().toLowerCase()
         const { data, error } = await supabase.auth.signUp({
-          email, password, options: { data: { full_name: fullName, terms_accepted_at: new Date().toISOString(), terms_version: 'draft-2026-09', email_updates_opt_in: emailUpdatesOptIn } }
+          email: normalizedEmail, password, options: { data: { full_name: fullName.trim(), terms_accepted_at: new Date().toISOString(), terms_version: '04/10/2026', email_updates_opt_in: emailUpdatesOptIn } }
         })
         if (error) throw error
         if (data.session) {
