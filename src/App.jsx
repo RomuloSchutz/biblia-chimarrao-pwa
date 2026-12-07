@@ -11,6 +11,7 @@ import AnnualPurchasePanel from './AnnualPurchasePanel.jsx'
 import { upcomingBooks2027 } from './upcoming-books-2027.js'
 import { trilogyBookDetails } from './trilogy-book-details.js'
 import PromessaCumprimento, { promessaBook } from './PromessaCumprimento.jsx'
+import DesejoEsperancaIlustrada from './DesejoEsperancaIlustrada.jsx'
 import CommercialCouponsAdminPanel from './CommercialCouponsAdminPanel.jsx'
 
 const menuItems = [
@@ -1017,6 +1018,10 @@ export default function App() {
     return <main className="dashboard"><header className="dash-header"><div><strong>BÍBLIA + CHIMARRÃO</strong><small>Ideias e Reflexões</small></div><div className="header-actions"><button className="logout" onClick={() => setScreen(user ? 'dashboard' : 'guestDemo')}>← Voltar</button><button className="logout" onClick={() => setScreen(user ? 'dashboard' : 'landing')}>⌂ Início</button></div></header><section className="welcome ideas-head stage3-ideas-head"><p className="eyebrow">IDEIAS E REFLEXÕES</p><h2>Palavras para levar consigo.</h2><p>Um espaço para pensamentos, perguntas e pequenas pausas sobre tempo, história, fé, esperança e vida.</p><div className="ideas-author">Romulo Schutz<small>Notas do autor</small></div></section><section className="ideas-grid">{reflections.map((item,index)=><article className="idea-card stage3-idea" key={item.id||item.title||index}><div className="idea-number">{String(index+1).padStart(2,'0')}</div><div><span>{item.theme||'REFLEXÃO'}</span>{item.title&&<h3>{item.title}</h3>}{item.highlight&&<blockquote>“{item.highlight}”</blockquote>}{item.body&&<p>{item.body}</p>}<small>Romulo Schutz</small></div></article>)}</section><section className="ideas-note"><span>✦</span><div><strong>Um espaço que continuará crescendo.</strong><p>Novas ideias e reflexões poderão ser acrescentadas ao aplicativo ao longo da caminhada.</p></div></section></main>
   }
 
+
+  if(screen==='authorBookContent'&&user&&selectedAuthorBook==='Entre o Desejo e a Esperança — Edição Ilustrada'){
+    return <DesejoEsperancaIlustrada onBack={()=>setScreen('authorBooks')} onHome={()=>setScreen('dashboard')}/>
+  }
 
   if(screen==='authorBookContent'&&user&&selectedAuthorBook===promessaBook.title){
     return <PromessaCumprimento onBack={()=>setScreen('authorBooks')} onHome={()=>setScreen('dashboard')} isAdmin={isAdmin} hasPreview={Boolean(bookAccess[promessaBook.title]?.has_access)} readError={bookAccessMessage} onRead={()=>openSecureBook(promessaBook.title)}/>
