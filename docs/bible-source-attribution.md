@@ -20,10 +20,11 @@
 1. Preservar os nomes dos autores, a fonte e a licença junto ao leitor e na documentação da aplicação.
 2. Identificar explicitamente qualquer normalização técnica ou alteração feita no texto; não atribuir essas alterações aos autores da tradução.
 3. Não misturar esta tradução com textos de terceiros ou com outra versão bíblica.
-4. Registrar a data/versão exata do corpus efetivamente importado. Os metadados do eBible consultados indicam fonte atualizada em 28/11/2026 e geração do módulo em 08/12/2026; esses dados só devem ser atribuídos ao corpus se o pacote correspondente for o que vier a ser integrado.
-5. Não publicar conteúdo parcial como se fosse a Bíblia completa. Validar os 66 livros, capítulos e referências antes de ativar o leitor.
-6. A Bíblia deve estar acessível no site e no PWA, sem exigir login nem acesso ao devocional pago. O cache offline deve ser testado separadamente.
-7. O card Harpa Cristã deve permanecer visível, porém desativado, com a indicação “Em breve — aguardando autorização da CPAD”, sem letras ou hinos.
+4. Corpus importado nesta etapa: arquivos canônicos do repositório original `blivre/BibliaLivre`, árvore Git `a315a15e9f4d01883b62206fe441d57762f126b3`. Não afirmar que esta árvore é idêntica ao pacote eBible gerado em dezembro de 2026.
+5. Validação estrutural executada: 66 livros, 1.189 capítulos, 31.105 versículos, sem capítulos vazios, textos vazios ou sequências numéricas incompletas após a correção de Marcos 5.19. Essa validação estrutural não substitui revisão textual integral contra a edição de referência.
+6. Normalização técnica: marcadores de versículo foram convertidos em registros por capítulo; notas editoriais delimitadas por `\\fn` e `\\*fn` foram removidas; marcadores de formatação foram retirados preservando o texto delimitado. Marcos 5.19 foi separado porque a fonte original não apresentava marcador próprio para esse versículo e o texto estava unido ao versículo 18. Esta separação é uma intervenção técnica e deve ser conferida editorialmente.
+7. A Bíblia é acessível sem login. O leitor carrega conjuntos de livros sob demanda e o service worker armazena os arquivos bíblicos acessados para leitura offline após o primeiro carregamento. O comportamento offline ainda depende de teste no navegador/PWA instalado.
+8. A Harpa Cristã permanece com módulo administrativo em preparação, sem letras, partituras ou gravações. O acesso público ao conteúdo só poderá ser habilitado após autorização formal da CPAD que cubra o uso pretendido.
 
 ## Observação sobre divergência de metadados
 
