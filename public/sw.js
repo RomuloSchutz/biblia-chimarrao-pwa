@@ -49,6 +49,19 @@ self.addEventListener('fetch', event => {
     return
   }
 
+  // Corpus bíblico público: cache-first após o primeiro acesso para leitura offline.
+  if (url.pathname.startsWith('/bible/blivre/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE)
+      const cached = await cache.match(request)
+      if (cached) return cached
+      const response = await fetch(request)
+      if (response && response.ok) await cache.put(request, response.clone())
+      return response
+    })())
+    return
+  }
+
   // Não cacheia APIs, Supabase, pagamentos ou dados privados; apenas ativos estáticos locais.
   const isStaticAsset = ['script','style','image','font','manifest'].includes(request.destination)
   if (!isStaticAsset) return
