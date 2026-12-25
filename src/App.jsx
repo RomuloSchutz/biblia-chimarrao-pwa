@@ -1434,8 +1434,8 @@ export default function App() {
               ["Ideias e Reflexões","Conteúdos para inspirar","/card-ideias.jpg",()=>setScreen('ideas'),"✧"],
               ["Hora do Mate","Não perca seu encontro","/card-hora-mate.jpg",()=>{setReminderMessage('');setScreen('reminder')},"◷"],
               ["Sobre o Autor","Conheça Romulo Schutz","/card-sobre-autor.jpg",()=>setScreen('author'),"♙"],
-              ["Bíblia Sagrada","Leitura integral e gratuita","/card-biblia-sagrada.jpg",()=>setScreen('bibleReader'),"📖"],
-              ...(isAdmin ? [["Harpa Cristã","Área administrativa · aguardando CPAD","/card-harpa-crista.jpg",()=>setScreen('harpaAdmin'),"♫"]] : []),
+              ["Bíblia Sagrada","Leitura integral e gratuita","/card-devocional.jpg",()=>setScreen('bibleReader'),"📖"],
+              ...(isAdmin ? [["Harpa Cristã","Área administrativa · aguardando CPAD","/card-livros-romulo.jpg",()=>setScreen('harpaAdmin'),"♫"]] : []),
             ].map(([title,subtitle,image,action,symbol])=><button key={title} type="button" className={`visual-card individual-card${["Encontro de Hoje","Favoritos","Minhas Anotações","Meus Livros","Hora do Mate"].includes(title) ? " visual-frame-tune" : ""}`} style={{backgroundImage:`url("${image}")`}} onClick={user ? action : title === "Devocional" ? ()=>setScreen("devotional") : title === "Encontro de Hoje" ? ()=>openEncounter(1) : ()=>setScreen("guestDemo")} aria-disabled={!user}><span className="visual-card-copy"><span className="visual-card-symbol" aria-hidden="true">{symbol}</span><strong>{title}</strong><small>{subtitle}</small></span></button>)}
             <div className="visual-wide-art visual-wide-social" aria-label="Redes Sociais">
               <img src="/card-redes-horizontal.png" alt="Redes Sociais — acompanhe e compartilhe"/>
