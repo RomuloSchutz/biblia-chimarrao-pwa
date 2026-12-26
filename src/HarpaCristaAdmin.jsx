@@ -1,31 +1,47 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { supabase } from './lib/supabase.js'
 
-const STORAGE_KEY = 'biblia-chimarrao-harpa-admin-catalog-v1'
 const emptyForm = { number: '', title: '', theme: '', reference: '', notes: '' }
 
-function readCatalog() {
-  try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    return Array.isArray(value) ? value : []
-  } catch { return [] }
+function fromRow(row) {
+  return { id: row.id, number: row.hymn_number || '', title: row.title || '', theme: row.theme || '', reference: row.bible_reference || '', notes: row.admin_notes || '' }
 }
 
 export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
-  const [hymns, setHymns] = useState(readCatalog)
+  const [hymns, setHymns] = useState([])
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
   const [search, setSearch] = useState('')
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(hymns)) }
-    catch { setMessage('Não foi possível salvar neste aparelho. Verifique o espaço disponível no navegador.') }
-  }, [hymns])
+    let active = true
+    async function loadCatalog() {
+      if (!isAdmin || !supabase) { setLoading(false); return }
+      setLoading(true)
+      const { data, error } = await supabase.from('harpa_hymn_catalog')
+        .select('id,hymn_number,title,theme,bible_reference,admin_notes,updated_at')
+        .order('hymn_number', { ascending: true })
+      if (!active) return
+      if (error) {
+        setMessage('Não foi possível carregar o catálogo: ' + error.message)
+        setHymns([])
+      } else {
+        setHymns((data || []).map(fromRow))
+        setMessage('')
+      }
+      setLoading(false)
+    }
+    loadCatalog()
+    return () => { active = false }
+  }, [isAdmin])
 
   const filtered = useMemo(() => {
     const term = search.trim().toLocaleLowerCase('pt-BR')
     return [...hymns].filter(item => !term || [item.number, item.title, item.theme, item.reference].join(' ').toLocaleLowerCase('pt-BR').includes(term))
-      .sort((a, b) => Number(a.number || 0) - Number(b.number || 0))
+      .sort((a, b) => String(a.number).localeCompare(String(b.number), 'pt-BR', { numeric: true }))
   }, [hymns, search])
 
   if (!isAdmin) return (
@@ -40,14 +56,30 @@ export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
 
   function updateField(field, value) { setForm(current => ({ ...current, [field]: value })) }
 
-  function saveHymn(event) {
+  async function saveHymn(event) {
     event.preventDefault()
     const title = form.title.trim()
-    if (!title) { setMessage('Informe o título do hino para salvar o registro.'); return }
-    const record = { ...form, number: form.number.trim(), title, theme: form.theme.trim(), reference: form.reference.trim(), notes: form.notes.trim(), id: editingId || (globalThis.crypto?.randomUUID?.() || String(Date.now())), updatedAt: new Date().toISOString() }
-    setHymns(current => editingId ? current.map(item => item.id === editingId ? record : item) : [...current, record])
-    setForm(emptyForm); setEditingId(null)
-    setMessage(editingId ? 'Registro atualizado neste aparelho.' : 'Hino cadastrado neste aparelho.')
+    if (!title || !supabase || saving) return
+    setSaving(true); setMessage('')
+    const payload = {
+      hymn_number: form.number.trim(),
+      title,
+      theme: form.theme.trim(),
+      bible_reference: form.reference.trim(),
+      admin_notes: form.notes.trim()
+    }
+    const result = editingId
+      ? await supabase.from('harpa_hymn_catalog').update(payload).eq('id', editingId).select('id,hymn_number,title,theme,bible_reference,admin_notes').single()
+      : await supabase.from('harpa_hymn_catalog').insert(payload).select('id,hymn_number,title,theme,bible_reference,admin_notes').single()
+    if (result.error) {
+      setMessage('Não foi possível salvar: ' + result.error.message)
+    } else {
+      const saved = fromRow(result.data)
+      setHymns(current => editingId ? current.map(item => item.id === editingId ? saved : item) : [...current, saved])
+      setForm(emptyForm); setEditingId(null)
+      setMessage(editingId ? 'Registro atualizado e sincronizado.' : 'Hino cadastrado e sincronizado.')
+    }
+    setSaving(false)
   }
 
   function editHymn(item) {
@@ -55,15 +87,21 @@ export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
     setEditingId(item.id); setMessage(''); window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  function deleteHymn(id) {
+  async function deleteHymn(id) {
     if (!window.confirm('Excluir este registro administrativo?')) return
-    setHymns(current => current.filter(item => item.id !== id))
-    if (editingId === id) { setEditingId(null); setForm(emptyForm) }
-    setMessage('Registro excluído deste aparelho.')
+    setSaving(true); setMessage('')
+    const { error } = await supabase.from('harpa_hymn_catalog').delete().eq('id', id)
+    if (error) setMessage('Não foi possível excluir: ' + error.message)
+    else {
+      setHymns(current => current.filter(item => item.id !== id))
+      if (editingId === id) { setEditingId(null); setForm(emptyForm) }
+      setMessage('Registro excluído e sincronizado.')
+    }
+    setSaving(false)
   }
 
   function exportCatalog() {
-    const blob = new Blob([JSON.stringify({ format: 'biblia-chimarrao-harpa-admin-v1', hymns }, null, 2)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify({ format: 'biblia-chimarrao-harpa-admin-v1', exported_at: new Date().toISOString(), hymns }, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'catalogo-administrativo-harpa.json'; anchor.click()
     URL.revokeObjectURL(url); setMessage('Cópia do catálogo administrativo exportada.')
@@ -91,8 +129,8 @@ export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
           <label>Notas administrativas<textarea value={form.notes} onChange={e => updateField('notes', e.target.value)} rows={3} placeholder="Observações sobre organização, revisão ou autorização" /></label>
           <label style={{ opacity: .65 }}>Letra do hino<textarea value="" disabled rows={4} placeholder="Indisponível até autorização formal da CPAD." /></label>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="submit">{editingId ? 'Salvar alterações' : 'Adicionar ao catálogo'}</button>
-            {editingId && <button type="button" className="logout" onClick={() => { setEditingId(null); setForm(emptyForm) }}>Cancelar edição</button>}
+            <button type="submit" disabled={saving || loading}>{saving ? 'Salvando...' : editingId ? 'Salvar alterações' : 'Adicionar ao catálogo'}</button>
+            {editingId && <button type="button" className="logout" disabled={saving} onClick={() => { setEditingId(null); setForm(emptyForm) }}>Cancelar edição</button>}
           </div>
         </form>
         {message && <p role="status" aria-live="polite" style={{ marginTop: 12 }}>{message}</p>}
@@ -101,7 +139,7 @@ export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
           <button type="button" className="logout" onClick={exportCatalog} disabled={!hymns.length}>Exportar cópia JSON</button>
         </div>
         <label style={{ display: 'block', marginTop: 12 }}>Buscar hino<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar por número, título, tema ou referência" /></label>
-        {filtered.length ? <div style={{ display: 'grid', gap: 10, marginTop: 16 }}>
+        {loading ? <p style={{ marginTop: 16 }}>Carregando catálogo seguro...</p> : filtered.length ? <div style={{ display: 'grid', gap: 10, marginTop: 16 }}>
           {filtered.map(item => <article key={item.id} style={{ border: '1px solid rgba(183,138,67,.55)', borderRadius: 12, padding: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <div><strong>{(item.number ? item.number + ' · ' : '') + item.title}</strong>
@@ -110,14 +148,14 @@ export default function HarpaCristaAdmin({ isAdmin = false, onBack }) {
                 {item.notes && <p style={{ margin: '6px 0 0' }}>{item.notes}</p>}
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'start' }}>
-                <button type="button" onClick={() => editHymn(item)}>Editar</button>
-                <button type="button" className="logout" onClick={() => deleteHymn(item.id)}>Excluir</button>
+                <button type="button" disabled={saving} onClick={() => editHymn(item)}>Editar</button>
+                <button type="button" className="logout" disabled={saving} onClick={() => deleteHymn(item.id)}>Excluir</button>
               </div>
             </div>
-            <small style={{ display: 'block', marginTop: 10, opacity: .7 }}>Registro administrativo local · letra não cadastrada</small>
+            <small style={{ display: 'block', marginTop: 10, opacity: .7 }}>Registro administrativo sincronizado · letra não cadastrada</small>
           </article>)}
         </div> : <p style={{ marginTop: 16 }}>Nenhum hino cadastrado ainda. Use o formulário acima para organizar os registros.</p>}
-        <p style={{ marginTop: 24, fontSize: 13, opacity: .75 }}>Os registros são salvos somente no armazenamento deste navegador/aparelho. Use a exportação JSON para guardar uma cópia. Ainda não há sincronização com outros dispositivos nem publicação para leitores.</p>
+        <p style={{ marginTop: 24, fontSize: 13, opacity: .75 }}>Os registros ficam no banco seguro do projeto Bíblia + Chimarrão e são sincronizados entre seus dispositivos. O acesso é validado também pelo banco de dados, não apenas pela tela do aplicativo.</p>
       </section>
     </main>
   )
