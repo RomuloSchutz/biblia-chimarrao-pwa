@@ -13,6 +13,8 @@ import { trilogyBookDetails } from './trilogy-book-details.js'
 import PromessaCumprimento, { promessaBook } from './PromessaCumprimento.jsx'
 import DesejoEsperancaIlustrada from './DesejoEsperancaIlustrada.jsx'
 import CommercialCouponsAdminPanel from './CommercialCouponsAdminPanel.jsx'
+import HarpaCristaAdmin from './HarpaCristaAdmin.jsx'
+import BibleReader from './BibleReader.jsx'
 
 const menuItems = [
   ['📖','Chimarrão com Deus','365 Encontros com Deus'],
@@ -1432,7 +1434,9 @@ export default function App() {
               ["Ideias e Reflexões","Conteúdos para inspirar","/card-ideias.jpg",()=>setScreen('ideas'),"✧"],
               ["Hora do Mate","Não perca seu encontro","/card-hora-mate.jpg",()=>{setReminderMessage('');setScreen('reminder')},"◷"],
               ["Sobre o Autor","Conheça Romulo Schutz","/card-sobre-autor.jpg",()=>setScreen('author'),"♙"],
-            ].map(([title,subtitle,image,action,symbol])=><button key={title} type="button" className={`visual-card individual-card${["Encontro de Hoje","Favoritos","Minhas Anotações","Meus Livros","Hora do Mate"].includes(title) ? " visual-frame-tune" : ""}`} style={{backgroundImage:`url("${image}")`}} onClick={user ? action : title === "Devocional" ? ()=>setScreen("devotional") : title === "Encontro de Hoje" ? ()=>openEncounter(1) : ()=>setScreen("guestDemo")} aria-disabled={!user}><span className="visual-card-copy"><span className="visual-card-symbol" aria-hidden="true">{symbol}</span><strong>{title}</strong><small>{subtitle}</small></span></button>)}
+              ["Bíblia Sagrada","Leitura integral e gratuita","/card-devocional.jpg",()=>setScreen('bibleReader'),"📖"],
+              ...(isAdmin ? [["Harpa Cristã","Área administrativa · aguardando CPAD","/card-livros-romulo.jpg",()=>setScreen('harpaAdmin'),"♫"]] : []),
+            ].map(([title,subtitle,image,action,symbol])=><button key={title} type="button" className={`visual-card individual-card${["Encontro de Hoje","Favoritos","Minhas Anotações","Meus Livros","Hora do Mate"].includes(title) ? " visual-frame-tune" : ""}`} style={{backgroundImage:`url("${image}")`}} onClick={title === "Bíblia Sagrada" ? action : user ? action : title === "Devocional" ? ()=>setScreen("devotional") : title === "Encontro de Hoje" ? ()=>openEncounter(1) : ()=>setScreen("guestDemo")} aria-disabled={!user && title !== "Bíblia Sagrada"}><span className="visual-card-copy"><span className="visual-card-symbol" aria-hidden="true">{symbol}</span><strong>{title}</strong><small>{subtitle}</small></span></button>)}
             <div className="visual-wide-art visual-wide-social" aria-label="Redes Sociais">
               <img src="/card-redes-horizontal.png" alt="Redes Sociais — acompanhe e compartilhe"/>
               <div className="wide-social-hotspots">
@@ -1566,6 +1570,10 @@ export default function App() {
       </section></main>
     )
   }
+
+  if (screen === 'bibleReader') return <BibleReader onBack={()=>setScreen(user?'dashboard':'landing')}/>
+
+  if (screen === 'harpaAdmin') return <HarpaCristaAdmin isAdmin={isAdmin} onBack={()=>setScreen(user?'dashboard':'landing')}/>
 
   if (screen === 'landing') return <main className="premium-opening guest-landing"><div className="premium-opening-frame landing-cover-frame"><img src="/biblia-chimarrao-hero-vertical.jpg" alt="Seja bem-vindo ao Bíblia + Chimarrão — conheça o site e o aplicativo"/><div className="premium-opening-actions guest-landing-actions landing-overlay-actions"><button className="guest-round-action" onClick={()=>setScreen(user ? 'dashboard' : 'guestDemo')}><span className="guest-round-icon" aria-hidden="true">✦</span><span className="guest-round-label">{user ? 'Entrar no aplicativo' : 'Conhecer o aplicativo'}</span></button><button className="guest-round-action site-round-action" onClick={()=>setScreen('siteAccess')}><span className="guest-round-icon" aria-hidden="true">⌂</span><span className="guest-round-label">Conhecer o site</span></button>{!isStandalone&&<button className="guest-round-action install-round-action" onClick={installApp}><span className="guest-round-icon" aria-hidden="true">↓</span><span className="guest-round-label">Instalar aplicativo</span></button>}{installMessage&&<span className="install-message" role="status">{installMessage}</span>}{!user && <><button className="guest-round-action" onClick={()=>setScreen('signup')}><span className="guest-round-icon" aria-hidden="true">＋</span><span className="guest-round-label">Criar minha conta</span></button><button className="guest-round-action" onClick={()=>setScreen('login')}><span className="guest-round-icon" aria-hidden="true">↳</span><span className="guest-round-label">Já tenho uma conta</span></button></>}</div></div></main>
 
