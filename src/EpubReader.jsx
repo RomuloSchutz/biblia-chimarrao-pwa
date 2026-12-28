@@ -96,8 +96,18 @@ export default function EpubReader({ title, epubUrl, editionId, userId, onBack }
         if(cancelled)return
         setLoading(false)
         readJson(highlightsKey,[]).forEach(h=>{try{view.annotations.highlight(h.cfi,{},undefined,'bc-highlight',{fill:'#e3b341','fill-opacity':'0.38','mix-blend-mode':'multiply'})}catch{}})
-      }).catch(()=>{if(!cancelled){setLoading(false);setError('Não foi possível abrir este arquivo EPUB.')}})
-    }catch{setLoading(false);setError('Não foi possível iniciar o leitor.')}
+      }).catch(error=>{
+        if(!cancelled){
+          console.error('[Bíblia + Chimarrão] Falha ao carregar EPUB:',error)
+          setLoading(false)
+          setError('Não foi possível abrir este arquivo EPUB. Detalhe técnico: '+(error?.message||'falha não identificada')+'.')
+        }
+      })
+    }catch(error){
+      console.error('[Bíblia + Chimarrão] Falha ao iniciar leitor EPUB:',error)
+      setLoading(false)
+      setError('Não foi possível iniciar o leitor. Detalhe técnico: '+(error?.message||'falha não identificada')+'.')
+    }
     return()=>{cancelled=true;window.speechSynthesis?.cancel();rendition.current=null;bookRef.current=null;try{book?.destroy()}catch{}}
   },[epubUrl,title,editionId,userId])
 
