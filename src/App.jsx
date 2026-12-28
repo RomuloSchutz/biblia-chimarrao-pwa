@@ -345,8 +345,18 @@ export default function App() {
     setReaderTitle(title);setReaderUrl(url);setScreen('epub-reader');window.scrollTo(0,0)
   }
   async function downloadSecureBook(title){
-    const url=await secureBookUrl(title,true);if(!url)return
-    window.open(url,'_blank','noopener,noreferrer')
+    // Reserva a nova aba no gesto original do usuário, antes da chamada assíncrona.
+    // Isso evita que o bloqueador de pop-ups do navegador móvel descarte o download.
+    const downloadWindow=window.open('about:blank','_blank')
+    const url=await secureBookUrl(title,true)
+    if(!url){downloadWindow?.close();return}
+    if(downloadWindow){
+      try{downloadWindow.opener=null;downloadWindow.location.replace(url)}
+      catch{downloadWindow.close();setBookAccessMessage('O navegador não conseguiu iniciar o download. Tente novamente pelo navegador do aparelho.')}
+      return
+    }
+    // Fallback explícito quando o navegador bloqueia a nova aba.
+    window.location.assign(url)
   }
 
   function purchaseCommercialBook(book){
@@ -1135,7 +1145,11 @@ export default function App() {
     return <main className="dashboard"><header className="dash-header"><div><strong>BÍBLIA + CHIMARRÃO</strong><small>Obras de Romulo Schutz</small></div><div className="header-actions"><button className="logout" onClick={() => setScreen(user ? 'dashboard' : 'guestDemo')}>← Voltar</button><button className="logout" onClick={() => setScreen(user ? 'dashboard' : 'landing')}>⌂ Início</button></div></header><section className="welcome author-books-head stage3-authorbooks-head"><p className="eyebrow">LIVROS DO ROMULO</p><h2>Tempo, história, fé e esperança.</h2><p>Conheça as obras e projetos de Romulo Schutz — livros que percorrem o tempo, a vida e as perguntas que acompanham a caminhada humana.</p><div className="author-signature">Romulo Schutz<small>Autor · História · Fé · Reflexão</small></div></section><section className="author-books-grid stage3-authorbooks-grid">{works.map(work=>{const openWork=()=>{openAuthorBookContent(work.title)};return <article className="author-book-card author-book-clickable" key={work.title} role="button" tabIndex={0} onClick={openWork} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWork()}}}><div className={'author-book-cover'+(work.spreadCover?' spread-front-cover':'')+(work.cristoCover?' cristo-front-cover':'')}><img src={work.image} alt={'Capa de '+work.title} loading="lazy" /></div><div className="author-book-copy"><span>{work.status}</span><h3>{work.title}</h3><h4>{work.sub}</h4><p>{work.text}</p><small>{work.meta}</small><strong className="author-book-open">Ver página da obra →</strong></div></article>})}</section><section className="author-books-footer"><strong>Uma obra. Uma ideia. Uma conversa que continua.</strong><p>Este espaço acompanhará os livros publicados e os projetos em desenvolvimento.</p></section></main>
   }
 
-  if (screen === 'epub-reader' && user) {
+  if (screen === 'epub-reader') {
+    if (!user) {
+      return <main className="dashboard epub-page"><section className="epub-panel"><h2>Sua sessão precisa ser confirmada</h2><p>O leitor foi mantido aberto, mas a autenticação não está disponível neste momento. Entre novamente para continuar a leitura.</p><button type="button" onClick={()=>setScreen('landing')}>Voltar ao início</button></section></main>
+    }
+    return <EpubReader title={readerTitle} epubUrl={readerUrl} editionId={bookAccess[readerTitle]?.edition_id} userId={user.id} onBack={()=>setScreen('books')} />
   }
 
   if (screen === 'books' && user) {
