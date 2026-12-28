@@ -1,6 +1,6 @@
 // Service worker do Bíblia + Chimarrão.
 // Mantém o shell básico do PWA disponível sem rede e preserva push/notificações.
-const SW_VERSION = 'pwa-mobile-2026-10-20-1'
+const SW_VERSION = 'pwa-mobile-2026-12-28-2'
 const SHELL_CACHE = `biblia-chimarrao-shell-${SW_VERSION}`
 const SHELL_ASSETS = [
   '/',
@@ -66,22 +66,19 @@ self.addEventListener('fetch', event => {
   const isStaticAsset = ['script','style','image','font','manifest'].includes(request.destination)
   if (!isStaticAsset) return
 
+  // Aplicação (JS/CSS): rede primeiro para evitar que o PWA execute bundles antigos.
+  // O cache é apenas contingência offline; respostas novas substituem a cópia anterior.
   event.respondWith((async () => {
-    const cached = await caches.match(request)
-    const networkPromise = fetch(request).then(async response => {
+    try {
+      const response = await fetch(request, { cache: 'no-cache' })
       if (response && response.ok) {
         const cache = await caches.open(SHELL_CACHE)
         await cache.put(request, response.clone())
       }
       return response
-    }).catch(() => null)
-
-    if (cached) {
-      event.waitUntil(networkPromise)
-      return cached
+    } catch {
+      return (await caches.match(request)) || Response.error()
     }
-
-    return (await networkPromise) || Response.error()
   })())
 })
 

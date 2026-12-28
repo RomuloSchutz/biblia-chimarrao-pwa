@@ -1,15 +1,9 @@
 import { supabase,supabaseConfigured } from './lib/supabase.js'
 
 if(supabaseConfigured&&supabase){
-  const originalSignIn=supabase.auth.signInWithPassword.bind(supabase.auth)
-  supabase.auth.signInWithPassword=async credentials=>{
-    const result=await originalSignIn(credentials)
-    if(!result.error&&result.data?.session){
-      // Keep the login that just succeeded and revoke refresh tokens for all other devices.
-      await supabase.auth.signOut({scope:'others'})
-    }
-    return result
-  }
+  // Não revoga sessões de outros dispositivos ao entrar.
+  // O site e o PWA compartilham a mesma conta; encerrar sessões irmãs fazia
+  // o PWA perder a autenticação ao alternar entre os dois ambientes.
 
   let checking=false
   async function validateCurrentSession(){

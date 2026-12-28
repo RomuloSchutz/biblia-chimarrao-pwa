@@ -209,14 +209,6 @@ export default function App() {
   }
 
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(err =>
-        console.info('Não foi possível registrar notificações do dispositivo:', err)
-      )
-    }
-  }, [])
-
-  useEffect(() => {
     if (!supabaseConfigured || !supabase) return
     supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
@@ -1136,6 +1128,7 @@ export default function App() {
   }
 
   if (screen === 'epub-reader' && user) {
+    return <EpubReader title={readerTitle} epubUrl={readerUrl} editionId={bookAccess[readerTitle]?.edition_id} userId={user.id} onBack={()=>setScreen('books')} />
   }
 
   if (screen === 'books' && user) {
