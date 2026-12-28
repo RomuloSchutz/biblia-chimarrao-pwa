@@ -1128,6 +1128,7 @@ export default function App() {
   }
 
   if (screen === 'epub-reader' && user) {
+    return <EpubReader title={readerTitle} epubUrl={readerUrl} editionId={bookAccess[readerTitle]?.edition_id} userId={user.id} onBack={()=>setScreen('books')} />
   }
 
   if (screen === 'books' && user) {
